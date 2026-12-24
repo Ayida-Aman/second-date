@@ -1062,21 +1062,6 @@ a:focus-visible {
   line-height: 1.65;
 }
 
-.guide-quote-card {
-  padding: 18px 18px 18px 20px;
-  border-left: 2px solid #c99481;
-  background: #f6efe6;
-}
-
-.guide-quote-text {
-  margin: 10px 0 0;
-  color: var(--ink);
-  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
-  font-size: 17px;
-  font-style: italic;
-  line-height: 1.55;
-}
-
 .guide-actions {
   display: flex;
   flex-wrap: wrap;

@@ -41,8 +41,6 @@ export type DateGuide = {
   checklist: DateGuideChecklistItem[];
   timelineHeading: string;
   timeline: DateGuideStep[];
-  startingLineHeading: string;
-  startingLine: string;
 };
 
 export type DateOption = {
@@ -134,8 +132,6 @@ export const dateMenu: DateOption[] = [
             "Pick up the phones and read what we wrote to each other.",
         },
       ],
-      startingLineHeading: "Optional Starting Line",
-      startingLine: "Tonight, as the sun sets, I'm grateful for...",
     },
   },
   {

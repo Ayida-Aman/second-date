@@ -98,9 +98,6 @@ function formatGuidePlainText(
     "",
     guide.timelineHeading,
     ...timelineLines,
-    "",
-    guide.startingLineHeading,
-    `"${guide.startingLine}"`,
   ].join("\n");
 }
 
@@ -259,22 +256,6 @@ export function DateGuideView({
               </li>
             ))}
           </ol>
-        </section>
-
-        <div className="guide-divider" aria-hidden="true" />
-
-        <section
-          className="guide-section"
-          aria-labelledby="guide-starting-line-heading"
-        >
-          <div className="guide-quote-card">
-            <h2 id="guide-starting-line-heading" className="prep-label">
-              {guide.startingLineHeading.toUpperCase()}
-            </h2>
-            <p className="guide-quote-text">
-              &ldquo;{guide.startingLine}&rdquo;
-            </p>
-          </div>
         </section>
       </div>
 
