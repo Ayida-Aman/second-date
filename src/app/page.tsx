@@ -22,6 +22,7 @@ import {
   useSyncExternalStore,
   type SetStateAction,
 } from "react";
+import { DateGuideView } from "@/components/DateGuideView";
 import {
   categories,
   dateMenu,
@@ -299,7 +300,7 @@ export default function Home() {
       : selection.prepChoice;
   const visibleScreen =
     !hasNavigated && selection.mainPickId
-      ? isChoiceMissing(mainPick, selection)
+      ? mainPick?.guide || isChoiceMissing(mainPick, selection)
         ? "prep"
         : "receipt"
       : screen;
@@ -607,11 +608,20 @@ export default function Home() {
 
           {visibleScreen === "prep" && mainPick && (
             <motion.section
-              className="prep-screen"
+              className={mainPick.guide ? "guide-screen" : "prep-screen"}
               key="prep"
               {...screenMotion}
               aria-labelledby="prep-title"
             >
+              {mainPick.guide ? (
+                <DateGuideView
+                  title={mainPick.title}
+                  guide={mainPick.guide}
+                  onBackToMenu={() => setScreen("menu")}
+                  onNotice={setNotice}
+                />
+              ) : (
+                <>
               <button
                 className="text-link back-link"
                 onClick={() => setScreen("menu")}
@@ -785,6 +795,8 @@ export default function Home() {
               <p className="prep-reassurance">
                 You can still change your mind. Probably.
               </p>
+                </>
+              )}
             </motion.section>
           )}
 

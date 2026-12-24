@@ -22,6 +22,29 @@ type DateChoice =
       placeholder: string;
     };
 
+export type DateGuideChecklistItem = {
+  id: string;
+  label: string;
+};
+
+export type DateGuideStep = {
+  time: string;
+  description: string;
+};
+
+export type DateGuide = {
+  storageKey: string;
+  statusBadge: string;
+  schedule: string;
+  intro: string;
+  checklistHeading: string;
+  checklist: DateGuideChecklistItem[];
+  timelineHeading: string;
+  timeline: DateGuideStep[];
+  startingLineHeading: string;
+  startingLine: string;
+};
+
 export type DateOption = {
   id: string;
   title: string;
@@ -36,6 +59,7 @@ export type DateOption = {
     type: "countdown-timer";
     durationSeconds: number;
   };
+  guide?: DateGuide;
 };
 
 export const dateMenu: DateOption[] = [
@@ -61,10 +85,58 @@ export const dateMenu: DateOption[] = [
       "Both go outside, watch the sunset, and video call while sharing the view.",
     time: "6:00 PM",
     checklist: [
-      "Check the sunset time and pick a spot",
-      "Bring a warm layer and something to sip",
-      "Call each other when the sky starts to change",
+      "A clear view of the sky (balcony, rooftop, or a quiet spot outside)",
+      "Your favorite drink",
+      "A notebook and pen",
+      "Phone charged (and set somewhere steady so you can prop it up)",
     ],
+    guide: {
+      storageKey: "nay:v2:sunset-checklist",
+      statusBadge: "CONFIRMED · SECOND DATE",
+      schedule: "Friday · 6:00 PM – 6:30 PM (12:00 – 12:30 Local Time)",
+      intro:
+        "No rush, no script—just golden hour, a quiet call, and a few honest pages.",
+      checklistHeading: "What to Bring",
+      checklist: [
+        {
+          id: "sky-view",
+          label:
+            "A clear view of the sky (balcony, rooftop, or a quiet spot outside)",
+        },
+        {
+          id: "favorite-drink",
+          label: "Your favorite drink",
+        },
+        {
+          id: "notebook-and-pen",
+          label: "A notebook and pen",
+        },
+        {
+          id: "phone-charged",
+          label:
+            "Phone charged (and set somewhere steady so you can prop it up)",
+        },
+      ],
+      timelineHeading: "How It Goes",
+      timeline: [
+        {
+          time: "6:00 PM (12:00)",
+          description: "Start the video call and show each other your view.",
+        },
+        {
+          time: "6:05 PM – 6:30 PM (12:05 – 12:30)",
+          description:
+            "Prop your phone down so we can still see each other's sky, stay quiet together, and write in our notebooks. Reflect on anything on your heart—what you're grateful for, why you love each other, little memories, or wishes for us.",
+        },
+        {
+          time: "6:30 PM (12:30)",
+          description:
+            "Pick up the phones and read what we wrote to each other.",
+        },
+      ],
+      startingLineHeading: "Optional Starting Line",
+      startingLine: "Tonight, as the sun sets, I'm grateful for...",
+    },
   },
   {
     id: "love-letter-night",

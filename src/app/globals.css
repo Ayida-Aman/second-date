@@ -141,6 +141,7 @@ a:focus-visible {
 .intro-screen,
 .menu-screen,
 .prep-screen,
+.guide-screen,
 .receipt-screen {
   width: 100%;
 }
@@ -837,6 +838,297 @@ a:focus-visible {
   text-align: center;
 }
 
+.guide-screen {
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.guide-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.guide-header {
+  padding: 6px 6px 2px;
+  text-align: center;
+}
+
+.guide-status-badge {
+  display: inline-flex;
+  min-height: 25px;
+  align-items: center;
+  gap: 7px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: #eaf0e8;
+  color: #5b6856;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+}
+
+.guide-title {
+  margin: 16px 0 0;
+  color: var(--ink);
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: clamp(36px, 10vw, 48px);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.04;
+}
+
+.guide-schedule {
+  margin: 12px 0 0;
+  color: #6f665d;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+}
+
+.guide-intro {
+  max-width: 38ch;
+  margin: 14px auto 0;
+  color: #585048;
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.68;
+}
+
+.guide-card {
+  padding: 26px 22px;
+}
+
+.guide-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.guide-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.guide-progress {
+  color: #7d8a7b;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.guide-divider {
+  height: 1px;
+  margin: 26px 0;
+  background: var(--rule);
+}
+
+.guide-checklist {
+  display: flex;
+  flex-direction: column;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-checklist li + li {
+  border-top: 1px solid rgba(232, 223, 213, 0.55);
+}
+
+.guide-check-item {
+  position: relative;
+  display: flex;
+  min-height: 50px;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 13px 0;
+  cursor: pointer;
+  user-select: none;
+}
+
+.guide-check-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.guide-check-box {
+  display: grid;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  place-items: center;
+  margin-top: 2px;
+  border: 1.5px solid #c9bfb4;
+  border-radius: 3px;
+  background: #fffdf9;
+  color: #fffaf6;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.guide-check-input:focus-visible + .guide-check-box {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 3px;
+}
+
+.guide-check-item.is-checked .guide-check-box {
+  border-color: var(--sage);
+  background: var(--sage);
+}
+
+.guide-check-label {
+  color: #3f3832;
+  font-size: 14.5px;
+  line-height: 1.55;
+  transition: color 160ms ease;
+}
+
+.guide-check-item.is-checked .guide-check-label {
+  color: #93897f;
+  text-decoration: line-through;
+  text-decoration-color: rgba(125, 138, 123, 0.55);
+  text-underline-offset: 2px;
+}
+
+.guide-timeline {
+  display: flex;
+  flex-direction: column;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guide-timeline-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  gap: 14px;
+  padding-bottom: 22px;
+}
+
+.guide-timeline-step:last-child {
+  padding-bottom: 0;
+}
+
+.guide-timeline-step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 15px;
+  bottom: 0;
+  left: 5.5px;
+  width: 1px;
+  background: var(--rule);
+}
+
+.guide-timeline-dot {
+  position: relative;
+  z-index: 1;
+  width: 12px;
+  height: 12px;
+  margin-top: 4px;
+  border: 1.5px solid var(--terracotta);
+  border-radius: 50%;
+  background: #fffdf9;
+}
+
+.guide-timeline-content {
+  min-width: 0;
+}
+
+.guide-timeline-time {
+  margin: 0;
+  color: var(--terracotta);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.45;
+}
+
+.guide-timeline-description {
+  margin: 6px 0 0;
+  color: #463f39;
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.guide-quote-card {
+  padding: 18px 18px 18px 20px;
+  border-left: 2px solid #c99481;
+  background: #f6efe6;
+}
+
+.guide-quote-text {
+  margin: 10px 0 0;
+  color: var(--ink);
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: 17px;
+  font-style: italic;
+  line-height: 1.55;
+}
+
+.guide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 2px;
+}
+
+.guide-back-link {
+  min-height: 44px;
+  color: #7c7268;
+  font-size: 13px;
+}
+
+.guide-back-link:hover {
+  color: var(--ink);
+}
+
+.guide-copy-button {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 14px;
+  border: 1px solid #d9cdc0;
+  border-radius: 3px;
+  background: rgba(255, 253, 249, 0.85);
+  color: #5b5249;
+  cursor: pointer;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    color 160ms ease;
+}
+
+.guide-copy-button:hover {
+  border-color: #c3b0a1;
+  background: #fffdf9;
+  color: var(--ink);
+}
+
+.guide-copy-button.is-copied {
+  border-color: var(--sage);
+  background: #eaf0e8;
+  color: #52614d;
+}
+
 .receipt-heading {
   padding: 8px 0 22px;
   text-align: center;
@@ -1075,6 +1367,14 @@ a:focus-visible {
 
   .prep-content {
     padding: 27px;
+  }
+
+  .guide-card {
+    padding: 36px 34px;
+  }
+
+  .guide-header {
+    padding: 10px 12px 4px;
   }
 
   .ticket-card {
